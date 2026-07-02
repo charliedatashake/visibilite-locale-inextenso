@@ -101,7 +101,7 @@
   <div class="inner">
     <div class="brand">In Extenso &times; datashake</div>
     <h1>Quand un dirigeant cherche un <span class="hl">expert-comptable dans votre ville</span>, vous trouve-t-il&nbsp;?</h1>
-    <p class="sub">Tapez le nom de votre ville pour voir votre position reelle sur Google.</p>
+    <p class="sub">Tapez le nom de votre ville pour voir votre position réelle sur Google.</p>
     <div class="searchbox">
       <input id="q" type="text" placeholder="Ex : Lyon, Nantes, Bordeaux..." autocomplete="off" autofocus>
     </div>
@@ -116,23 +116,23 @@
   </div>
 
   <div class="intro">
-    <h2>255 pages agence analysees</h2>
-    <p>La marque In Extenso vous place deja en top 3 dans 201 villes. Mais <span class="big">24 agences</span> restent absentes ou en page 2+, souvent sur les plus grandes villes : <span class="big">10 590 recherches par mois</span> qui partent a la concurrence.</p>
+    <h2>255 pages agence analysées</h2>
+    <p>La marque In Extenso vous place déjà en top 3 dans 201 villes. Mais <span class="big">24 agences</span> restent absentes ou en page 2+, souvent sur les plus grandes villes, soit <span class="big">10 590 recherches par mois</span> qui partent à la concurrence.</p>
   </div>
 
   <div class="results" id="results">
-    <div class="hint">Commencez a taper le nom de votre ville ci-dessus.</div>
+    <div class="hint">Commencez à taper le nom de votre ville ci-dessus.</div>
   </div>
 
   <div class="legend">
-    <span><i class="dot v-top"></i> Top 3 : tres visible</span>
-    <span><i class="dot v-mid"></i> Page 1 : visible</span>
-    <span><i class="dot v-bad"></i> Page 2+ / absent : invisible</span>
+    <span><i class="dot v-top"></i> Top 3, très visible</span>
+    <span><i class="dot v-mid"></i> Page 1, visible</span>
+    <span><i class="dot v-bad"></i> Page 2+ ou absent, invisible</span>
   </div>
 
   <footer>
-    Positions relevees sur Google (recherche "expert-comptable + ville"). Donnees a titre indicatif, susceptibles d'evoluer.<br>
-    Analyse SEO local realisee par datashake pour le reseau In Extenso.
+    Positions relevées sur Google (recherche "expert-comptable + ville"). Données à titre indicatif, susceptibles d'évoluer.<br>
+    Analyse SEO local réalisée par datashake pour le réseau In Extenso.
   </footer>
 </div>
 
@@ -148,12 +148,12 @@ function tier(pos){
 }
 function verdict(pos){
   if(pos === null || pos === undefined)
-    return {badge:'Invisible', txt:'<b>Vous n\'apparaissez pas</b> dans les premiers resultats. Un prospect qui cherche ne vous voit pas du tout : il contacte un concurrent.'};
+    return {badge:'Invisible', txt:'<b>Vous n\'apparaissez pas</b> dans les premiers résultats. Un prospect qui cherche ne vous voit pas du tout. Il contacte un concurrent.'};
   if(pos <= 3)
-    return {badge:'Top 3 &middot; #'+pos, txt:'<b>Vous etes dans le trio de tete.</b> Un prospect qui cherche vous voit immediatement. C\'est exactement la position a defendre.'};
+    return {badge:'Top 3 &middot; #'+pos, txt:'<b>Vous êtes dans le trio de tête.</b> Un prospect qui cherche vous voit immédiatement. C\'est exactement la position à défendre.'};
   if(pos <= 10)
-    return {badge:'Page 1 &middot; #'+pos, txt:'<b>Vous etes en page 1 mais pas en tete.</b> La majorite des clics part sur les 3 premiers resultats, avant vous. Il y a de la place a gagner.'};
-  return {badge:'Page 2+ &middot; #'+pos, txt:'<b>Vous etes en page 2 ou au-dela.</b> Quasiment personne ne descend jusque-la : dans les faits, vous etes invisible.'};
+    return {badge:'Page 1 &middot; #'+pos, txt:'<b>Vous êtes en page 1 mais pas en tête.</b> La majorité des clics part sur les 3 premiers résultats, avant vous. Il y a de la place à gagner.'};
+  return {badge:'Page 2+ &middot; #'+pos, txt:'<b>Vous êtes en page 2 ou au-delà.</b> Quasiment personne ne descend jusque-là. Dans les faits, vous êtes invisible.'};
 }
 
 const results = document.getElementById('results');
@@ -161,11 +161,11 @@ const q = document.getElementById('q');
 
 function render(list){
   if(!q.value.trim()){
-    results.innerHTML = '<div class="hint">Commencez a taper le nom de votre ville ci-dessus.</div>';
+    results.innerHTML = '<div class="hint">Commencez à taper le nom de votre ville ci-dessus.</div>';
     return;
   }
   if(list.length === 0){
-    results.innerHTML = '<div class="hint">Aucune agence trouvee pour "'+q.value.replace(/</g,'')+'". Essayez avec le nom exact de la ville.</div>';
+    results.innerHTML = '<div class="hint">Aucune agence trouvée pour "'+q.value.replace(/</g,'')+'". Essayez avec le nom exact de la ville.</div>';
     return;
   }
   results.innerHTML = list.slice(0,25).map(d => {
